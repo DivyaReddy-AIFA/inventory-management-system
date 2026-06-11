@@ -1,0 +1,26 @@
+from fastapi import Depends
+from fastapi import HTTPException
+
+from core.auth_dependency import get_current_user
+
+
+def require_role(
+    allowed_roles: list
+):
+
+    def role_checker(
+        current_user=Depends(
+            get_current_user
+        )
+    ):
+
+        if current_user.role not in allowed_roles:
+
+            raise HTTPException(
+                status_code=403,
+                detail="Permission denied"
+            )
+
+        return current_user
+
+    return role_checker
